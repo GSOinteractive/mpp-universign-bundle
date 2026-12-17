@@ -18,6 +18,7 @@
   ],
     "require": {
     "php": ">=8.1",
+    "ext-curl": "*",
     "symfony/dependency-injection": "^6.0 || ^7.0",
     "symfony/event-dispatcher": "^6.0 || ^7.0",
     "symfony/framework-bundle": "^6.0 || ^7.0",
