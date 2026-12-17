@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<phpunit xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:noNamespaceSchemaLocation="vendor/phpunit/phpunit/phpunit.xsd"
+         bootstrap="vendor/autoload.php"
+         cacheDirectory=".phpunit.cache"
+         colors="true"
+         failOnRisky="true"
+         failOnWarning="true"
+>
+    <testsuites>
+        <testsuite name="Unit">
+            <directory>Tests/Unit</directory>
+        </testsuite>
+    </testsuites>
+
+    <source>
+        <include>
+            <directory suffix=".php">Controller</directory>
+            <directory suffix=".php">DependencyInjection</directory>
+            <directory suffix=".php">Event</directory>
+            <directory suffix=".php">Model</directory>
+            <directory suffix=".php">Requester</directory>
+        </include>
+    </source>
+
+    <coverage>
+        <report>
+            <clover outputFile=".test-reports/phpunit/coverage/clover.xml"/>
+        </report>
+    </coverage>
+</phpunit>
