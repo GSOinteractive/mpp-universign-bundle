@@ -1,0 +1,18 @@
+on:
+    push:
+        branches: ['**']
+
+jobs:
+    ci:
+        uses: GSOinteractive/cicd/.github/workflows/workflow-php-lib.yaml@v1.39.0
+        secrets:
+            COMPOSER_AUTH: ${{ secrets.COMPOSER_AUTH }}
+            GCLOUD_SERVICE_ACCOUNT: ${{ secrets.GCLOUD_SERVICE_ACCOUNT }}
+
+        with:
+            master-branch: 'master'
+            php-image-version: 'php:8.3.2'
+            # Upstream code, kept close to mon-petit-placement/mpp-universign-bundle: no coding standard or static analysis of our own.
+            disable-job-ecs: true
+            disable-job-phpstan: true
+            disable-job-phparkitect: true
