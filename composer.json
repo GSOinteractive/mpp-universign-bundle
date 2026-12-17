@@ -34,5 +34,13 @@
       "Resources/",
       "Tests/"
     ]
+  },
+  "autoload-dev": {
+    "psr-4": {
+      "Mpp\\UniversignBundle\\Tests\\": "Tests/"
+    }
+  },
+  "require-dev": {
+    "phpunit/phpunit": "^10.5"
   }
 }
