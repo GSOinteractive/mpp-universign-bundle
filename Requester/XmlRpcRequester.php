@@ -4,7 +4,9 @@ namespace Mpp\UniversignBundle\Requester;
 
 use PhpXmlRpc\Client;
 use PhpXmlRpc\Encoder;
+use PhpXmlRpc\Exception;
 use PhpXmlRpc\Helper\XMLParser;
+use PhpXmlRpc\PhpXmlRpc;
 use PhpXmlRpc\Request;
 use PhpXmlRpc\Value;
 
@@ -81,7 +83,11 @@ abstract class XmlRpcRequester
         $response = $this->xmlRpcClient->send($this::buildRequest($method, $this->flatten($params)));
 
         if (!empty($response->faultString())) {
-            throw new \UnexpectedValueException('Error while sending informations to universign : ' . $response->faultString());
+            if (in_array($response->faultCode(), PhpXmlRpc::$xmlrpcerr, true)) {
+                throw new \UnexpectedValueException('Error while sending informations to universign : ' . $response->faultString());
+            }
+
+            throw new Exception($response->faultString(), $response->faultCode());
         }
 
         return $response->value();
