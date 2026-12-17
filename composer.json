@@ -23,7 +23,7 @@
     "symfony/framework-bundle": "^6.0 || ^7.0",
     "symfony/monolog-bundle": "^3.0 || ^4.0",
     "ext-json": "*",
-    "phpxmlrpc/phpxmlrpc": "^4.9",
+    "phpxmlrpc/phpxmlrpc": "^4.10",
     "symfony/options-resolver": "^6.3 || ^7.0"
   },
   "autoload":{
