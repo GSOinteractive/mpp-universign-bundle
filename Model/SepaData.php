@@ -21,7 +21,7 @@ class SepaData
 
     protected string $bic;
 
-    protected bool $recuring;
+    protected bool $recurring;
 
     protected SepaThirdParty $debtor;
 
@@ -32,7 +32,7 @@ class SepaData
         string $ics,
         string $iban,
         string $bic,
-        bool $recuring,
+        bool $recurring,
         SepaThirdParty $debtor,
         SepaThirdParty $creditor
     ) {
@@ -40,7 +40,7 @@ class SepaData
         $this->ics = $ics;
         $this->iban = $iban;
         $this->bic = $bic;
-        $this->recuring = $recuring;
+        $this->recurring = $recurring;
         $this->debtor = $debtor;
         $this->creditor = $creditor;
     }
@@ -143,16 +143,16 @@ class SepaData
         return $this->bic;
     }
 
-    public function setRecuring(bool $recuring): self
+    public function setRecurring(bool $recurring): self
     {
-        $this->recuring = $recuring;
+        $this->recurring = $recurring;
 
         return $this;
     }
 
-    public function getRecuring(): bool
+    public function getRecurring(): bool
     {
-        return $this->recuring;
+        return $this->recurring;
     }
 
     public function setDebtor(SepaThirdParty $debtor): self

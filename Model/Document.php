@@ -35,7 +35,7 @@ class Document
 
     protected ?string $title;
 
-    protected ?SepaData $sepaData;
+    protected ?SepaData $SEPAData;
 
     public function __construct()
     {
@@ -48,7 +48,7 @@ class Document
         $this->checkBoxTexts = null;
         $this->metaData = null;
         $this->title = null;
-        $this->sepaData = null;
+        $this->SEPAData = null;
     }
 
     public static function configureData(OptionsResolver $resolver): void
@@ -245,13 +245,13 @@ class Document
 
     public function setSepaData(?SepaData $sepaData): self
     {
-        $this->sepaData = $sepaData;
+        $this->SEPAData = $sepaData;
 
         return $this;
     }
 
     public function getSepaData(): ?SepaData
     {
-        return $this->sepaData;
+        return $this->SEPAData;
     }
 }
