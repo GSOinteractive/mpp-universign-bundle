@@ -4,7 +4,7 @@ Configuration
 **[⬆ back to readme](../../README.md)**
 
 ```yaml
-// config/packages/mpp_universign.yaml
+# config/packages/mpp_universign.yaml
 mpp_universign:
     entrypoint:
         url: "%env(UNIVERSIGN_ENTRYPOINT_URL)%"
@@ -16,7 +16,7 @@ mpp_universign:
 ```
 
 ```yaml
-// routes/mpp_universign.yaml
+# routes/mpp_universign.yaml
 mpp_universign:
     resource: "@MppUniversignBundle/Controller/*.php"
     type: attribute
