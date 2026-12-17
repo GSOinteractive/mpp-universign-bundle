@@ -50,7 +50,7 @@ class Signer
 
     protected ?string $redirectPolicy;
 
-    protected int $redirectWait;
+    protected ?int $redirectWait;
 
     protected ?bool $autoSendAgreements;
 
@@ -360,14 +360,14 @@ class Signer
         return $this->redirectPolicy;
     }
 
-    public function setRedirectWait(int $redirectWait): self
+    public function setRedirectWait(?int $redirectWait): self
     {
         $this->redirectWait = $redirectWait;
 
         return $this;
     }
 
-    public function getRedirectWait(): int
+    public function getRedirectWait(): ?int
     {
         return $this->redirectWait;
     }
