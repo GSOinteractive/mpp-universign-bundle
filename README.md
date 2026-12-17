@@ -4,9 +4,13 @@ Symfony Bundle to quickly interact with Universign library
 Installation:
 -------------
 
-To install this bundle, simply run the following command:
+GSOi fork of [mon-petit-placement/mpp-universign-bundle](https://github.com/mon-petit-placement/mpp-universign-bundle),
+for PHP 8.1+ and Symfony 6 or 7. It sends the SEPA data under the names Universign expects (`SEPAData`, `recurring`)
+and reports a Universign fault as an error state, as 3.x did.
+
+To install this bundle, declare the repository and run the following command:
 ```bash
-$ composer require mpp/universign-bundle
+$ composer require gsoi/universign-bundle
 ```
 
 
@@ -127,12 +131,12 @@ You will get an array of `Document` object:
         'checkBoxTexts' => null,
         'metaData' => null,
         'title' => null,
-        'sepaData' => [
+        'SEPAData' => [
             'rum' => '87654345678765'
             'ics' => 'FR12ZZZ123456'
             'iban' => 'FR7630006000011234567890189'
             'bic' => 'BREDFRPPXXX'
-            'recuring' => false
+            'recurring' => false
             'debtor' => [
                 'name' => 'Victor Vidal'
                 'address' => '805, boulevard Richard'
