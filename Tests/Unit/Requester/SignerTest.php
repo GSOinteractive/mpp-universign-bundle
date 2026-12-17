@@ -9,7 +9,6 @@ use Mpp\UniversignBundle\Model\TransactionResponse;
 use Mpp\UniversignBundle\Requester\Signer;
 use PhpXmlRpc\Client;
 use PhpXmlRpc\PhpXmlRpc;
-use PhpXmlRpc\Request;
 use PhpXmlRpc\Response;
 use PHPUnit\Framework\TestCase;
 use Psr\Log\NullLogger;
@@ -140,22 +139,5 @@ final class SignerTest extends TestCase
         (fn () => $this->xmlRpcClient = $client)->call($signer);
 
         return $signer;
-    }
-}
-
-final class FakeXmlRpcClient extends Client
-{
-    public ?Request $lastRequest = null;
-
-    public function __construct(private readonly Response $response)
-    {
-        parent::__construct('https://example.invalid/sign/rpc/');
-    }
-
-    public function send($req, $timeout = 0, $method = '')
-    {
-        $this->lastRequest = $req;
-
-        return $this->response;
     }
 }
